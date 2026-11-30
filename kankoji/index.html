@@ -459,5 +459,17 @@ renderHome();
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
 </script>
+<script>
+window.__appBack=function(){
+  const vis=id=>!document.getElementById(id).classList.contains('hidden');
+  try{
+    if(vis('v-quiz')){ if(window.S&&S.fromResult){ S.fromResult=false; renderResult(); } else { renderHome(); } return true; }
+    if(vis('v-result')){ const b=document.getElementById('r-back-group'); if(b&&!b.classList.contains('hidden')){ b.click(); } else { renderHome(); } return true; }
+    if(vis('v-groups')){ show('v-units'); return true; }
+    if(vis('v-review')||vis('v-units')||vis('v-years')){ renderHome(); return true; }
+  }catch(e){}
+  return false;
+};
+</script>
 </body>
 </html>
