@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f2f33">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+
 <title>1級管工事 過去問ドリル</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf7;--ink:#22262b;--sub:#7a7568;--line:#e5e0d2;--acc:#7fa8d9;--acc-d:#3f6fb5;--teal:#8fd0bd;--ok:#2e9e66;--ok-bg:#dff3e7;--ng:#e05a4e;--ng-bg:#fbe3e0}
@@ -450,6 +455,9 @@ function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=renderHome);
 $('#reset').onclick=()=>{if(confirm('進捗をすべて消しますか？')){P={q:{},days:{}};save();renderHome();}};
 renderHome();
+</script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
 </script>
 </body>
 </html>
